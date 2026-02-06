@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - StudyHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">StudyHub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" class="btn-login active">Dashboard</a></li>
+                <li><a href="index.html" class="btn-signup" onclick="return logout();">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <h3>John Doe</h3>
+                    <p>john.doe@example.com</p>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="nav-item active" data-section="overview">
+                        📊 Overview
+                    </a>
+                    <a href="#my-courses" class="nav-item" data-section="my-courses">
+                        📚 My Courses
+                    </a>
+                    <a href="#progress" class="nav-item" data-section="progress">
+                        📈 Progress
+                    </a>
+                    <a href="#certificates" class="nav-item" data-section="certificates">
+                        🎓 Certificates
+                    </a>
+                    <a href="#settings" class="nav-item" data-section="settings">
+                        ⚙️ Settings
+                    </a>
+                    <a href="#help" class="nav-item" data-section="help">
+                        ❓ Help & Support
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview" class="dashboard-section active">
+                    <h2>Welcome back, John!</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-info">
+                                <h4>Courses Enrolled</h4>
+                                <p class="stat-number">5</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <h4>Hours Learned</h4>
+                                <p class="stat-number">42</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎓</div>
+                            <div class="stat-info">
+                                <h4>Certificates Earned</h4>
+                                <p class="stat-number">2</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-info">
+                                <h4>Current Streak</h4>
+                                <p class="stat-number">7 days</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>In Progress Courses</h3>
+                    <div class="courses-list">
+                        <div class="course-item">
+                            <div class="course-item-header">
+                                <h4>Web Development Bootcamp</h4>
+                                <span class="progress-percent">75%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <p class="course-item-meta">30 of 40 hours completed • Next: Advanced CSS Layouts</p>
+                        </div>
+
+                        <div class="course-item">
+                            <div class="course-item-header">
+                                <h4>Python for Everyone</h4>
+                                <span class="progress-percent">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <p class="course-item-meta">18 of 45 hours completed • Next: Object-Oriented Programming</p>
+                        </div>
+
+                        <div class="course-item">
+                            <div class="course-item-header">
+                                <h4>UI/UX Design Fundamentals</h4>
+                                <span class="progress-percent">60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <p class="course-item-meta">21 of 35 hours completed • Next: Wireframing and Prototyping</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Courses Section -->
+                <section id="my-courses" class="dashboard-section">
+                    <h2>My Courses</h2>
+                    <div class="courses-grid">
+                        <div class="course-card-dashboard">
+                            <div class="course-badge">In Progress</div>
+                            <h3>Web Development Bootcamp</h3>
+                            <p>Learn to build responsive websites</p>
+                            <div class="course-progress">
+                                <span>75% Complete</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-secondary">Continue Learning</a>
+                        </div>
+
+                        <div class="course-card-dashboard">
+                            <div class="course-badge">In Progress</div>
+                            <h3>Python for Everyone</h3>
+                            <p>Master Python programming</p>
+                            <div class="course-progress">
+                                <span>45% Complete</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-secondary">Continue Learning</a>
+                        </div>
+
+                        <div class="course-card-dashboard">
+                            <div class="course-badge">In Progress</div>
+                            <h3>UI/UX Design Fundamentals</h3>
+                            <p>Create beautiful digital experiences</p>
+                            <div class="course-progress">
+                                <span>60% Complete</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-secondary">Continue Learning</a>
+                        </div>
+
+                        <div class="course-card-dashboard">
+                            <div class="course-badge">Completed</div>
+                            <h3>Data Science Masterclass</h3>
+                            <p>Learn data analysis and ML</p>
+                            <div class="course-progress">
+                                <span>100% Complete</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-secondary">View Certificate</a>
+                        </div>
+
+                        <div class="course-card-dashboard">
+                            <div class="course-badge">Completed</div>
+                            <h3>React.js Complete Guide</h3>
+                            <p>Build modern web apps</p>
+                            <div class="course-progress">
+                                <span>100% Complete</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-secondary">View Certificate</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Progress Section -->
+                <section id="progress" class="dashboard-section">
+                    <h2>Learning Progress</h2>
+                    <div class="progress-stats">
+                        <div class="progress-card">
+                            <h4>This Week</h4>
+                            <div class="progress-chart">📊</div>
+                            <p>5 hours learned</p>
+                            <p class="subtitle">Goal: 10 hours</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>This Month</h4>
+                            <div class="progress-chart">📈</div>
+                            <p>42 hours learned</p>
+                            <p class="subtitle">Goal: 80 hours</p>
+                        </div>
+                        <div class="progress-card">
+                            <h4>Average Daily</h4>
+                            <div class="progress-chart">⏱️</div>
+                            <p>1.3 hours</p>
+                            <p class="subtitle">Very good pace!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Certificates Section -->
+                <section id="certificates" class="dashboard-section">
+                    <h2>Your Certificates</h2>
+                    <div class="certificates-grid">
+                        <div class="certificate-card">
+                            <div class="certificate-icon">🏆</div>
+                            <h3>Data Science Masterclass</h3>
+                            <p>Completed on January 15, 2026</p>
+                            <a href="#" class="btn btn-secondary">Download Certificate</a>
+                        </div>
+                        <div class="certificate-card">
+                            <div class="certificate-icon">🏆</div>
+                            <h3>React.js Complete Guide</h3>
+                            <p>Completed on December 28, 2025</p>
+                            <a href="#" class="btn btn-secondary">Download Certificate</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="dashboard-section">
+                    <h2>Account Settings</h2>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" value="John Doe" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="john.doe@example.com" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="+1 (555) 123-4567" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio" class="form-textarea">Passionate about learning programming and design.</textarea>
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+
+                    <hr>
+                    <h3>Password & Security</h3>
+                    <button class="btn btn-secondary">Change Password</button>
+                    <button class="btn btn-secondary">Two-Factor Authentication</button>
+                </section>
+
+                <!-- Help Section -->
+                <section id="help" class="dashboard-section">
+                    <h2>Help & Support</h2>
+                    <div class="faq">
+                        <div class="faq-item">
+                            <h4>How do I access course materials?</h4>
+                            <p>Once enrolled in a course, you can access all materials from your course dashboard. Click "Continue Learning" to resume where you left off.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can I download course videos?</h4>
+                            <p>Yes, most courses allow video downloads for offline viewing. Check the course settings for download options.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>How do I get a certificate?</h4>
+                            <p>Complete 100% of a course and pass all assessments to earn a certificate. Certificates are available immediately upon completion.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>What if I need technical support?</h4>
+                            <p>Contact our support team at support@studyhub.com or use the live chat feature available 24/7.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>StudyHub</h4>
+                    <p>Empowering learners worldwide with quality education</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="courses.html">Browse Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 StudyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
