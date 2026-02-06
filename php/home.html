@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Second School | Home</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Arial', sans-serif;
+      background: #f0f9ff;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin: 0 10px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee {
+      background: #fff3cd;
+      padding: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 15s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+    }
+
+    .hero button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: #4facfe;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== GAME ===== */
+    .game-box {
+      margin: 40px auto;
+      max-width: 360px;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    canvas {
+      background: #e6f7ff;
+      border-radius: 12px;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      padding: 40px 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .feature {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    footer span {
+      margin: 0 6px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>🎓 Online Second School</h1>
+  <p>Safe • Fun • Smart Learning for Kids (5–10)</p>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Learn</a>
+    <a href="#">Play</a>
+    <a href="#">Watch</a>
+    <a href="#">Parents</a>
+  </nav>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <span>🌈 Learn with fun • 🎮 Play smart games • 🎬 Watch safe cartoons • 🧠 Grow your mind • 🌟</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Welcome to a Happy Learning World 🚀</h2>
+  <p>Education + Games + Cartoons = Smart Kids</p>
+  <button>Start Learning</button>
+</section>
+
+<!-- GAME -->
+<section class="game-box">
+  <h3>🎮 Mini Game</h3>
+  <canvas id="game" width="300" height="180"></canvas><br><br>
+  <button onclick="startGame()">Play</button>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2 style="text-align:center;">What Kids Will Learn 📚</h2><br>
+  <div class="feature-grid">
+    <div class="feature">🔤 Alphabet & Phonics</div>
+    <div class="feature">🔢 Numbers & Math</div>
+    <div class="feature">🎨 Creativity & Drawing</div>
+    <div class="feature">🤝 Good Behavior</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Online Second School</p>
+  <div>
+    <span>📺</span>
+    <span>🎵</span>
+    <span>📘</span>
+  </div>
+</footer>
+
+<script>
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  let x = 10;
+
+  function startGame() {
+    x = 10;
+    animate();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ff7675';
+    ctx.fillRect(x, 80, 30, 30);
+    x += 3;
+    if (x < canvas.width - 30) {
+      requestAnimationFrame(animate);
+    }
+  }
+</script>
+
+</body>
+</html>
